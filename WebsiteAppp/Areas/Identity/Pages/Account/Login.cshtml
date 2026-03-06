@@ -1,0 +1,155 @@
+﻿@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Log in";
+}
+
+
+<link rel="stylesheet" href="~/css/Background.Mp4.mp4">
+
+
+
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+    }
+
+    video {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -1;
+    }
+    .background-video-container {
+        position: relative;
+        width: 100%;
+        height: 100%;
+    }
+
+    .background-video-container {
+        position: fixed; /* Use fixed instead of relative */
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        color: white; /* Adjust text color to be visible on the background */
+        z-index: -1; /* Move the video behind the content */
+        display: flex;
+        justify-content: center;
+        align-items: center; /* Center vertically and horizontally */
+        background-size: cover;
+    }
+
+   
+
+
+    /*Login Color*/
+    .card {
+        background: linear-gradient(to bottom, rgba(173, 216, 230, 0.8), rgba(169, 169, 169, 0.8));
+        padding: 20px;
+        border-radius: 9px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(-100px); /* Apply the blur effect */
+        border: 2px solid #3498db;
+        max-width: 400px;
+        width: 100%;
+    }
+
+        .card:hover {
+            transform: scale(1.02);
+        }
+
+    .register-link {
+        display: block;
+        text-decoration: underline;
+        color: blue; /* Set the text color to blue */
+        margin-top: 10px;
+        font-family: Arial, Times, serif; /* Set the font-family */
+        font-size: 15px; /* Set the font size */
+    }
+
+    
+
+</style>
+
+
+
+<body>
+
+    
+        <div class="background-video-container">
+            <video autoplay loop muted>
+                <source src="~/css/Background.Mp4.mp4" type="video/mp4">
+            </video>
+
+        </div>
+    
+   
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-4">
+                <section class="card shadow-lg p-4">
+                    <form id="account" method="post">
+                        <h1 class="h3 mb-3 text-center">Login</h1>
+                        <hr/>
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <!-- Input Email -->
+
+                         <div class="form-floating mb-3">
+                            <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                            <label asp-for="Input.Email" class="form-label"> Email</label>
+                            <span asp-validation-for="Input.Email" class="text-danger"></span>
+                            
+
+                        </div> 
+                       
+                      
+
+                        <!-- Input Password -->
+                        
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="password" />
+                            <label asp-for="Input.Password" class="form-label"> Password</label>
+                            <span asp-validation-for="Input.Password" class="text-danger"></span>
+                        </div>
+                        <div class="checkbox mb-3">
+                            <label asp-for="Input.RememberMe" class="form-label">
+                                <input class="form-check-input" asp-for="Input.RememberMe" />
+                                @Html.DisplayNameFor(m => m.Input.RememberMe)
+                            </label>
+                        </div>
+                        <div class="mb-3 text-center">
+                            
+                            
+                            <button id="login-submit" type="submit" class="w-100 btn btn-lg btn-primary">Login </button>
+                            
+
+                            <!-- registration link-->
+                            <p> Don't have an account? </p>
+                            <a href="Register" class="register-link">
+                                Register here.</a>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </div>
+
+        <div class="row justify-content-center mt-3">
+            <div class="col-md-6">
+                <section>
+                </section>
+            </div>
+        </div>
+    </div>
+</body>
+
+@section Scripts {
+   
+    <partial name="_ValidationScriptsPartial" />
+}
